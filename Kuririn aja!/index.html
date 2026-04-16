@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuririn Aja! | Global Logistics & Trade Solutions</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-yellow: #FFC107;
+            --deep-orange: #FF8F00;
+            --dark-text: #1a1a1a;
+            --bg-light: #fdfdfd;
+            --white: #ffffff;
+            --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--dark-text);
+            overflow-x: hidden;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            position: fixed; width: 100%; padding: 20px 8%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; transition: var(--transition);
+        }
+
+        nav.scrolled {
+            background: rgba(255, 193, 7, 0.98);
+            padding: 12px 8%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem; font-weight: 800; color: #000; text-decoration: none;
+        }
+        .logo span { color: var(--white); text-shadow: 2px 2px var(--deep-orange); }
+
+        .nav-links a {
+            text-decoration: none; color: #000; margin-left: 20px;
+            font-weight: 600; font-size: 0.8rem; transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(255, 193, 7, 0.4), rgba(255, 193, 7, 0.8)), 
+                        url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; padding: 0 8%;
+        }
+        .hero-content h1 { font-family: 'Montserrat'; font-size: clamp(2.5rem, 6vw, 4rem); line-height: 1.1; margin-bottom: 20px; }
+        .hero-content h1 span { color: white; -webkit-text-stroke: 1.5px #000; }
+
+        /* --- MARQUEE --- */
+        .marquee { background: #000; color: var(--primary-yellow); padding: 15px 0; overflow: hidden; white-space: nowrap; }
+        .marquee-content { display: inline-block; animation: scroll 25s linear infinite; }
+        .marquee-content span { font-family: 'Montserrat'; font-weight: 700; margin: 0 30px; letter-spacing: 2px; }
+        @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+        /* --- RATING / TESTIMONIAL SECTION (NEW) --- */
+        .rating-section { padding: 100px 8%; background: white; text-align: center; }
+        .rating-section h2 { font-family: 'Montserrat'; font-size: 2.5rem; margin-bottom: 50px; }
+        
+        .rating-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .rating-card {
+            background: #fff; padding: 35px; border-radius: 20px;
+            text-align: left; position: relative;
+            border: 1px solid #f1f1f1;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        }
+
+        .rating-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(255, 193, 7, 0.2); border-color: var(--primary-yellow); }
+
+        .industry-tag {
+            display: inline-block; background: var(--primary-yellow);
+            color: #000; padding: 4px 12px; border-radius: 50px;
+            font-size: 0.7rem; font-weight: 700; margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .stars { color: #f1c40f; margin-bottom: 15px; font-size: 0.9rem; }
+        .rating-card p { font-style: italic; color: #555; margin-bottom: 20px; font-size: 0.95rem; }
+        .client-name { font-weight: 700; font-family: 'Montserrat'; font-size: 1rem; }
+        .client-company { color: var(--deep-orange); font-size: 0.85rem; font-weight: 600; }
+
+        /* --- CARGO SECTION --- */
+        .cargo { padding: 100px 8%; display: flex; flex-wrap: wrap; gap: 50px; align-items: center; }
+        .cargo-img { flex: 1; min-width: 320px; }
+        .cargo-img img { width: 100%; border-radius: 20px; box-shadow: 15px 15px 0 var(--primary-yellow); }
+        .cargo-text { flex: 1; min-width: 320px; }
+        .cargo-text h2 { font-family: 'Montserrat'; font-size: 2.2rem; margin-bottom: 20px; }
+
+        /* --- CEO SECTION --- */
+        .founder { padding: 80px 8%; background: var(--primary-yellow); }
+        .founder-card { background: white; display: flex; flex-wrap: wrap; border-radius: 25px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+        .founder-img { flex: 1; background: var(--deep-orange); min-width: 300px; }
+        .founder-img img { width: 100%; display: block; }
+        .founder-info { flex: 1.5; padding: 60px; min-width: 320px; }
+        .founder-info h2 { font-family: 'Montserrat'; font-size: 2.8rem; margin: 10px 0; }
+
+        /* --- FOOTER --- */
+        footer { padding: 40px; background: #000; color: var(--primary-yellow); text-align: center; }
+
+        /* --- WA --- */
+        .wa-float { position: fixed; bottom: 30px; right: 30px; background: #25D366; width: 65px; height: 65px; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white; font-size: 32px; z-index: 2000; box-shadow: 0 10px 25px rgba(0,0,0,0.2); text-decoration: none; }
+
+        /* Responsif */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-content h1 { font-size: 2.8rem; text-align: center; }
+            .rating-section h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <a href="#" class="logo">KURIR.IN<span>AJA!</span></a>
+        <div class="nav-links">
+            <a href="#home">Beranda</a>
+            <a href="#cargo">Global Network</a>
+            <a href="#reviews">Rating</a>
+            <a href="#founder">Founder</a>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content" data-aos="fade-right">
+            <p style="font-weight: 800; letter-spacing: 2px;">GLOBAL CARGO AUTHORITY</p>
+            <h1>Beyond <span>Boundaries.</span> <br> Delivering Excellence.</h1>
+            <a href="https://wa.me/6285692780924" style="background:#000; color:#fff; padding:15px 30px; text-decoration:none; font-weight:700; border-radius:5px; display:inline-block; margin-top:20px;">KONSULTASI LOGISTIK</a>
+        </div>
+    </section>
+
+    <div class="marquee">
+        <div class="marquee-content">
+            <span>COFFEE EXPORT SPECIALIST</span> <span>CRUDE PALM OIL TRANSPORT</span> <span>TECH & ELECTRONIC LOGISTICS</span> <span>DOMESTIC PRIORITY</span> <span>AIR CARGO CHARTER</span>
+            <span>COFFEE EXPORT SPECIALIST</span> <span>CRUDE PALM OIL TRANSPORT</span> <span>TECH & ELECTRONIC LOGISTICS</span> <span>DOMESTIC PRIORITY</span> <span>AIR CARGO CHARTER</span>
+        </div>
+    </div>
+
+    <!-- RATING SECTION -->
+    <section class="rating-section" id="reviews">
+        <div data-aos="fade-up">
+            <p style="color: var(--deep-orange); font-weight: 700; letter-spacing: 2px;">SUCCESS STORIES</p>
+            <h2>Dipercaya Oleh Industri Besar</h2>
+        </div>
+
+        <div class="rating-container">
+            <!-- Rating 1: Ekspor Kopi -->
+            <div class="rating-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="industry-tag">Ekspor Kopi</div>
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>"Pengiriman biji kopi kami ke Jerman tetap terjaga kualitas dan aromanya berkat penanganan khusus Kuririn Aja! Sangat direkomendasikan untuk komoditas sensitif."</p>
+                <div class="client-name">Hadi Suprayitno</div>
+                <div class="client-company">CEO - Gayo Highlands Coffee</div>
+            </div>
+
+            <!-- Rating 2: Komoditas Tambang/Besi -->
+            <div class="rating-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="industry-tag">Komoditas Logam</div>
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>"Pengiriman sparepart mesin berat tepat waktu membuat proyek konstruksi kami berjalan tanpa kendala. Sistem pelacakan udara mereka sangat akurat."</p>
+                <div class="client-name">Sarah Anindita</div>
+                <div class="client-company">Operasional - PT. Baja Perkasa</div>
+            </div>
+
+            <!-- Rating 3: Barang Elektronik -->
+            <div class="rating-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="industry-tag">Consumer Electronics</div>
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>"Kurir paling aman untuk gadget dan barang elektronik berharga tinggi. Tingkat kerusakan nol selama 1 tahun kami bekerja sama."</p>
+                <div class="client-name">Rian Pratama</div>
+                <div class="client-company">Logistics Mgr - DigiChain Indonesia</div>
+            </div>
+
+            <!-- Rating 4: Produk Tekstil -->
+            <div class="rating-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="industry-tag">Tekstil & Fashion</div>
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>"Kapasitas cargo yang fleksibel memudahkan kami melakukan pengiriman besar ke banyak hub di Asia Pasifik secara bersamaan."</p>
+                <div class="client-name">Yuliana Wong</div>
+                <div class="client-company">Founder - Silk & Co. Fashion</div>
+            </div>
+
+            <!-- Rating 5: Makanan Beku -->
+            <div class="rating-card" data-aos="fade-up" data-aos-delay="500">
+                <div class="industry-tag">Komoditas Laut</div>
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>"Layanan Cargo berpendingin mereka sangat profesional. Ikan ekspor kami sampai di Jepang dalam kondisi prima."</p>
+                <div class="client-name">Capt. Adrian</div>
+                <div class="client-company">PT. Samudera Global Utama</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section CARGO -->
+    <section class="cargo" id="cargo">
+        <div class="cargo-img" data-aos="zoom-in">
+            <img src="Cargo.png" alt="Cargo Plane">
+        </div>
+        <div class="cargo-text" data-aos="fade-left">
+            <h2>Dominasi Angkutan Udara</h2>
+            <p>Bermitra dengan 20+ Maskapai Kargo, Kuririn Aja! di bawah kendali tim yang sudah berkompeten memastikan ketersediaan ruang kargo kapan pun dibutuhkan. Kami tidak hanya mengirim barang, kami menawarkan sebuah kemudahan dalam dunia pengiriman.</p>
+        </div>
+    </section>
+
+    <!-- SECTION FOUNDER -->
+    <section class="founder" id="founder">
+        <div class="founder-card" data-aos="fade-up">
+            <div class="founder-img">
+                <img src="foto-dipo.png" alt="Dipo Jiyaadi Arib" onerror="this.src='https://via.placeholder.com/400x500?text=CEO+DIPO+PNG'">
+            </div>
+            <div class="founder-info">
+                <h4>FOUNDER & CHAIRMAN</h4>
+                <h2>Dipo Jiyaadi Arib</h2>
+                <p>"Setiap paket yang terkirim melalui rating di atas adalah dedikasi kami dalam menjaga kompetensi logistik global. punya barang yang mau di kirim?, Kurir.in Aja!."</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 KURIRIN AJA! DOMESTIK & INTERNATIONAL SHIPPING</p>
+    </footer>
+
+    <a href="https://wa.me/6285692780924?text=Halo%20Tim%20Kurir.IN Aja!!%20Saya%20tertarik%20kerjasama%20ekspor%20logistik." class="wa-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
